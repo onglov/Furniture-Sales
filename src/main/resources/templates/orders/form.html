@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <div class="card form-card">
+        <div class="card-header">
+            <div>
+                <h3>
+                    <i class="fas fa-receipt me-2"></i>
+                    <span th:text="${order.id == null ? '添加订单' : '编辑订单'}">添加订单</span>
+                </h3>
+                <p>维护订单编号、收货信息、金额与流转状态。</p>
+            </div>
+        </div>
+
+        <form class="entity-form" th:action="@{/order}" th:object="${order}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="orderNo" class="form-label">订单编号</label>
+                    <input type="text" id="orderNo" class="form-control" th:field="*{orderNo}" required placeholder="请输入订单编号" />
+                </div>
+                <div class="form-group">
+                    <label for="orderStatus" class="form-label">订单状态</label>
+                    <select id="orderStatus" class="form-select" th:field="*{orderStatus}" required>
+                        <option value="1">待付款</option>
+                        <option value="2">待发货</option>
+                        <option value="3">已发货</option>
+                        <option value="4">已完成</option>
+                        <option value="5">已取消</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="totalAmount" class="form-label">总金额</label>
+                    <input type="number" id="totalAmount" class="form-control" th:field="*{totalAmount}" step="0.01" min="0" required placeholder="请输入订单金额" />
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod" class="form-label">支付方式</label>
+                    <input type="text" id="paymentMethod" class="form-control" th:field="*{paymentMethod}" placeholder="例如：微信支付、支付宝、银行卡" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="consignee" class="form-label">收货人</label>
+                    <input type="text" id="consignee" class="form-control" th:field="*{consignee}" placeholder="请输入收货人姓名" />
+                </div>
+                <div class="form-group">
+                    <label for="consigneePhone" class="form-label">收货电话</label>
+                    <input type="tel" id="consigneePhone" class="form-control" th:field="*{consigneePhone}" placeholder="请输入收货电话" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="consigneeAddress" class="form-label">收货地址</label>
+                <input type="text" id="consigneeAddress" class="form-control" th:field="*{consigneeAddress}" placeholder="请输入收货地址" />
+            </div>
+
+            <div class="form-group">
+                <label for="remark" class="form-label">备注</label>
+                <textarea id="remark" class="form-control" th:field="*{remark}" rows="3" placeholder="请输入订单备注"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <a href="/order" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>返回列表</span>
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>保存</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <div class="card detail-card">
+        <div class="card-header">
+            <div>
+                <h3>
+                    <i class="fas fa-receipt me-2"></i>
+                    <span th:text="${order.orderNo}">订单详情</span>
+                </h3>
+                <p>查看订单金额、收货信息和当前流转状态。</p>
+            </div>
+            <span th:if="${order.orderStatus == 1}" class="status-badge pending">待付款</span>
+            <span th:if="${order.orderStatus == 2}" class="status-badge">待发货</span>
+            <span th:if="${order.orderStatus == 3}" class="status-badge">已发货</span>
+            <span th:if="${order.orderStatus == 4}" class="status-badge completed">已完成</span>
+            <span th:if="${order.orderStatus == 5}" class="status-badge cancelled">已取消</span>
+            <span th:unless="${order.orderStatus == 1 || order.orderStatus == 2 || order.orderStatus == 3 || order.orderStatus == 4 || order.orderStatus == 5}" class="status-badge cancelled">未知状态</span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="info-item">
+                <span class="info-label">订单ID</span>
+                <span class="info-value" th:text="${order.id}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">订单编号</span>
+                <span class="info-value" th:text="${order.orderNo}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">创建账号ID</span>
+                <span class="info-value" th:text="${order.userId}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">创建账号</span>
+                <span class="info-value" th:text="${order.userName ?: '未知账号'}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">总金额</span>
+                <span class="info-value" th:text="|¥${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 2, 'POINT')}|"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">收货人</span>
+                <span class="info-value" th:text="${#strings.isEmpty(order.consignee) ? '未填写' : order.consignee}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">收货电话</span>
+                <span class="info-value" th:text="${#strings.isEmpty(order.consigneePhone) ? '未填写' : order.consigneePhone}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">收货地址</span>
+                <span class="info-value" th:text="${#strings.isEmpty(order.consigneeAddress) ? '未填写' : order.consigneeAddress}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">支付方式</span>
+                <span class="info-value" th:text="${#strings.isEmpty(order.paymentMethod) ? '未填写' : order.paymentMethod}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">创建时间</span>
+                <span class="info-value" th:text="${#dates.format(new java.util.Date(order.createTime), 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">更新时间</span>
+                <span class="info-value" th:text="${#dates.format(new java.util.Date(order.updateTime), 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+        </div>
+
+        <h4 class="section-title">订单备注</h4>
+        <div class="detail-content" th:text="${#strings.isEmpty(order.remark) ? '暂无备注' : order.remark}"></div>
+
+        <div class="detail-actions">
+            <a href="/order" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回列表</span>
+            </a>
+            <a th:href="@{/order/edit/{id}(id=${order.id})}" class="btn btn-primary">
+                <i class="fas fa-edit"></i>
+                <span>编辑</span>
+            </a>
+        </div>
+    </div>
+</th:block>
+</html>

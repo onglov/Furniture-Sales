@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <div class="card detail-card">
+        <div class="card-header">
+            <div>
+                <h3>
+                    <i class="fas fa-couch me-2"></i>
+                    <span th:text="${furniture.productName}">家具详情</span>
+                </h3>
+                <p>查看家具商品的基础资料、库存和销售状态。</p>
+            </div>
+            <span th:if="${furniture.status == 1}" class="status-badge active">上架</span>
+            <span th:unless="${furniture.status == 1}" class="status-badge inactive">下架</span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="info-item">
+                <span class="info-label">ID</span>
+                <span class="info-value" th:text="${furniture.id}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">产品编码</span>
+                <span class="info-value" th:text="${furniture.productCode}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">价格</span>
+                <span class="info-value" th:text="|¥${#numbers.formatDecimal(furniture.price, 0, 'COMMA', 2, 'POINT')}|"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">库存</span>
+                <span class="info-value" th:text="${furniture.stock}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">销量</span>
+                <span class="info-value" th:text="${furniture.salesVolume}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">创建时间</span>
+                <span class="info-value" th:text="${#dates.format(new java.util.Date(furniture.createTime), 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">更新时间</span>
+                <span class="info-value" th:text="${#dates.format(new java.util.Date(furniture.updateTime), 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+        </div>
+
+        <h4 class="section-title">商品描述</h4>
+        <div class="detail-content" th:text="${furniture.description ?: '暂无描述'}"></div>
+
+        <div class="detail-actions">
+            <a href="/furniture" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回列表</span>
+            </a>
+            <a th:href="@{/furniture/edit/{id}(id=${furniture.id})}" class="btn btn-warning">
+                <i class="fas fa-edit"></i>
+                <span>编辑</span>
+            </a>
+        </div>
+    </div>
+</th:block>
+</html>

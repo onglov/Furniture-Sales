@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家具销售管理系统 - 登录</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="login-page">
+    <main class="login-layout">
+        <section class="login-intro">
+            <a class="brand login-brand" href="/login">
+                <span class="brand-mark"><i class="fas fa-couch"></i></span>
+                <span>
+                    <strong>家具销售</strong>
+                    <small>运营管理系统</small>
+                </span>
+            </a>
+            <div class="login-copy">
+                <h1>把商品、订单和权限管理放进一个清晰的工作台。</h1>
+                <p>面向家具零售场景的后台系统，覆盖用户、角色、权限、家具、订单、公告和经营统计。</p>
+            </div>
+            <div class="login-preview">
+                <div class="preview-row">
+                    <span>库存健康</span>
+                    <strong>稳定</strong>
+                </div>
+                <div class="preview-row">
+                    <span>今日订单</span>
+                    <strong>实时同步</strong>
+                </div>
+                <div class="preview-row">
+                    <span>权限状态</span>
+                    <strong>已保护</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-panel" aria-label="登录表单">
+            <div class="login-panel-header">
+                <h2>登录系统</h2>
+                <p>使用管理员账号进入家具销售管理后台。</p>
+            </div>
+            <form th:action="@{/login}" method="post" class="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">用户名</label>
+                    <div class="input-shell">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="请输入用户名" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">密码</label>
+                    <div class="input-shell">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="请输入密码" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-wide">
+                    <i class="fas fa-arrow-right-to-bracket"></i>
+                    <span>进入工作台</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <div id="errorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginErrorTitle">
+        <div class="modal-content">
+            <div class="modal-title" id="loginErrorTitle">
+                <i class="fas fa-circle-exclamation"></i>
+                <span>登录失败</span>
+            </div>
+            <div class="modal-body">
+                <p>用户名或密码错误，请重新输入。</p>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="document.getElementById('errorModal').classList.remove('show')">
+                确定
+            </button>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('error') === 'true') {
+                document.getElementById('errorModal').classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

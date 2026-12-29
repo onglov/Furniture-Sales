@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <section class="dashboard-hero">
+        <div>
+            <h2>家具销售运营工作台</h2>
+            <p>集中查看库存、订单、用户和公告状态，快速进入日常管理动作。</p>
+        </div>
+        <div class="hero-actions">
+            <a href="/furniture/create" class="btn btn-primary" th:if="${canManageFurniture}">
+                <i class="fas fa-plus"></i>
+                <span>添加家具</span>
+            </a>
+            <a href="/order/create" class="btn btn-secondary" th:if="${canManageOrder}">
+                <i class="fas fa-receipt"></i>
+                <span>创建订单</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="stats-cards">
+        <article class="stat-card" th:if="${isAdmin}">
+            <div class="card-icon users"><i class="fas fa-users"></i></div>
+            <div>
+                <h3>总用户数</h3>
+                <p class="stat-value" th:text="${totalUsers}">0</p>
+            </div>
+        </article>
+        <article class="stat-card">
+            <div class="card-icon furniture"><i class="fas fa-couch"></i></div>
+            <div>
+                <h3>家具总数</h3>
+                <p class="stat-value" th:text="${totalFurniture}">0</p>
+            </div>
+        </article>
+        <article class="stat-card">
+            <div class="card-icon orders"><i class="fas fa-bag-shopping"></i></div>
+            <div>
+                <h3>订单总数</h3>
+                <p class="stat-value" th:text="${totalOrders}">0</p>
+            </div>
+        </article>
+        <article class="stat-card">
+            <div class="card-icon sales"><i class="fas fa-yen-sign"></i></div>
+            <div>
+                <h3>订单总金额</h3>
+                <p class="stat-value" th:text="|¥${#numbers.formatDecimal(orderTotal, 0, 'COMMA', 2, 'POINT')}|">¥0.00</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="card operations-card">
+            <div class="card-header">
+                <div>
+                    <h3>核心业务入口</h3>
+                    <p>按日常操作频率组织的快捷动作。</p>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <a href="/furniture" class="quick-action" th:if="${canManageFurniture}">
+                    <i class="fas fa-couch"></i>
+                    <span>维护家具档案</span>
+                    <small>商品、价格、库存</small>
+                </a>
+                <a href="/order" class="quick-action" th:if="${canManageOrder}">
+                    <i class="fas fa-receipt"></i>
+                    <span>处理订单</span>
+                    <small>状态、金额、收货信息</small>
+                </a>
+                <a href="/notice" class="quick-action" th:if="${canViewNotice}">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>查看公告</span>
+                    <small>系统通知、发布信息</small>
+                </a>
+                <a href="/announcement" class="quick-action" th:if="${canManageAnnouncement}">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>发布公告</span>
+                    <small>上下架与内容维护</small>
+                </a>
+                <a href="/user" class="quick-action" th:if="${isAdmin}">
+                    <i class="fas fa-user-shield"></i>
+                    <span>管理账号权限</span>
+                    <small>用户、角色、权限</small>
+                </a>
+            </div>
+        </article>
+
+        <article class="card health-card">
+            <div class="card-header">
+                <div>
+                    <h3>系统状态</h3>
+                    <p>当前模块运行和数据维护关注项。</p>
+                </div>
+            </div>
+            <div class="health-list">
+                <div class="health-item">
+                    <span class="health-dot good"></span>
+                    <div>
+                        <strong>缓存能力已启用</strong>
+                        <small>缓存订单列表、详情和看板汇总</small>
+                    </div>
+                </div>
+                <div class="health-item">
+                    <span class="health-dot warn"></span>
+                    <div>
+                        <strong>订单状态需持续维护</strong>
+                        <small>建议每日检查待付款、待发货订单</small>
+                    </div>
+                </div>
+                <div class="health-item" th:if="${isAdmin}">
+                    <span class="health-dot good"></span>
+                    <div>
+                        <strong>权限模块独立管理</strong>
+                        <small>适合按角色分配后台访问能力</small>
+                    </div>
+                </div>
+                <div class="health-item" th:unless="${isAdmin}">
+                    <span class="health-dot good"></span>
+                    <div>
+                        <strong>当前为普通用户界面</strong>
+                        <small>账号、角色和权限数据仅管理员可访问</small>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+</th:block>
+</html>
